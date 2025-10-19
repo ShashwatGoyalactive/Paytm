@@ -1,0 +1,75 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import {
+  BottomWarning,
+  Button,
+  Heading,
+  InputBox,
+  Subheading,
+} from "../components/index";
+export function Signup() {
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const navigate = useNavigate();
+
+  return (
+    <div className="bg-slate-300 h-screen flex justify-center">
+      <div className="flex flex-col justify-center">
+        <div className="bg-white rounded-lg w-80 text-center p-2 h-max px-4">
+          <Heading label="Sign Up" />
+          <Subheading label="Enter your details to sign up" />
+          <InputBox
+            label="First Name"
+            placeholder="Enter your first name"
+            onChange={(e) => {
+              setFirstName(e.target.value);
+            }}
+          />
+          <InputBox
+            label="Last Name"
+            placeholder="Enter your last name"
+            onChange={(e) => {
+              setLastName(e.target.value);
+            }}
+          />
+          <InputBox
+            label="Email"
+            placeholder="Enter your email"
+            onChange={(e) => {
+              setEmail(e.target.value);
+            }}
+          />
+          <InputBox
+            label="Password"
+            placeholder="Enter your password"
+            onChange={(e) => {
+              setPassword(e.target.value);
+            }}
+          />
+          <Button text="Sign up" onClick={async() => {
+             const response =  await axios.post('http://localhost:3000/api/v1/user/signup', {
+                firstName,
+                lastName,
+                email,
+                password
+              })
+
+              if(response){
+                localStorage.setItem('token', response.data.token);
+              navigate('/dashboard');
+              }
+          }} />
+          <BottomWarning
+            label="Already have an account?"
+            buttonText="Sign in"
+            to="/signin"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

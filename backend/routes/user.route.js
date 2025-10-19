@@ -104,7 +104,7 @@ userRouter.post('/update', userMiddleware, async (req, res) => {
 
 
 userRouter.get('/bulk' ,async (req ,res) =>{
-    const filter = req.query.filter ||  " ";
+    const filter = req.query.filter ||  "";
 
     try {
         const users = await User.find({
@@ -112,15 +112,17 @@ userRouter.get('/bulk' ,async (req ,res) =>{
                 firstName : {
                     $regex : filter
                 },
-                lastname : {
+                lastName : {
                     $regex : filter
                 }
             }]
         })
+        console.log(users);
         res.json({user : users.map(user => ({
             firstName : user.firstName,
             lastName : user.lastName,
-            email : user.email
+            email : user.email,
+            _id : user._id
         }))});
     } catch (error) {
         res.status(500).json({message : error.message});
