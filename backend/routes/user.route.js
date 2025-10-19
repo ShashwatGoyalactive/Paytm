@@ -103,4 +103,29 @@ userRouter.post('/update', userMiddleware, async (req, res) => {
 });
 
 
+userRouter.get('/bulk' ,async (req ,res) =>{
+    const filter = req.query.filter ||  " ";
+
+    try {
+        const users = await User.find({
+            $or : [{
+                firstName : {
+                    $regex : filter
+                },
+                lastname : {
+                    $regex : filter
+                }
+            }]
+        })
+        res.json({user : users.map(user => ({
+            firstName : user.firstName,
+            lastName : user.lastName,
+            email : user.email
+        }))});
+    } catch (error) {
+        res.status(500).json({message : error.message});
+    }
+})
+
+
 module.exports = userRouter; 
